@@ -1,0 +1,12 @@
+uv venv --python 3.11
+uv init.
+source .venv/Scripts/activate
+uv add streamlit fastapi
+uv add uvicorn httpx
+uv add python-dotenv openai openai-agents anthropic
+
+백엔드
+uv run uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
+
+프론트
+uv run streamlit run frontend/app.py --server.port 8501
